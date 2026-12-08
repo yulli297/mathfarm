@@ -91,6 +91,7 @@ module.exports = function createGame(S, store) {
     F.bonusLessons = F.bonusLessons || {};
     F.done = F.done || {};
     F.reopened = F.reopened || [];
+    F.dexAward = !!F.dexAward;
     fixGarden_(F);
     if (!F.objs.some(o => o.k === 'barn')) {
       const L = landRect_(F.barn), b = CFG.BARN[F.barn];
@@ -107,7 +108,7 @@ module.exports = function createGame(S, store) {
       name: F.name, gold: F.gold, barn: F.barn, cap: cap_(F), capBonus: F.capBonus | 0,
       objs: F.objs, animals: F.animals, storage: F.storage,
       lessons: F.lessons, level: lv.level, toNext: lv.toNext, need: lv.need, maxLevel: lv.max,
-      introDone: !!F.introDone, today: dayKey_(day), day: day, g: gardenView_(F, day)
+      introDone: !!F.introDone, dexAward: !!F.dexAward, today: dayKey_(day), day: day, g: gardenView_(F, day)
     };
   }
 
@@ -312,6 +313,17 @@ module.exports = function createGame(S, store) {
     c.F.introDone = true;
     c.save();
     return farmView_(c.F);
+  }
+
+  /** 동물 도감 18종을 모두 모으면 '농장 주인 동상'을 보관함에 한 번 넣어 줘요 */
+  function checkDexAward_(F) {
+    if (F.dexAward) return false;
+    const own = ownedSet_(F), A = CFG.ANIMALS;
+    const all = Object.keys(A).every(g => A[g].every(t => own[t]));
+    if (!all) return false;
+    F.dexAward = true;
+    F.storage.items.push({ k: CFG.DEX_AWARD });
+    return true;
   }
 
   function addAnimal_(F, t) {
@@ -690,6 +702,7 @@ module.exports = function createGame(S, store) {
     const added = where === 'farm' ? F.animals[F.animals.length - 1] : F.storage.animals[F.storage.animals.length - 1];
     (cur.gotIds = cur.gotIds || []).push(added.id);
     const out = { where: where, t: t };
+    if (checkDexAward_(F)) { out.dexAward = true; cur.dexUp = true; }
     if (cur.idx >= 10 && !cur.offers.length) {
       out.result = finishQuiz_(F);
       out.menu = quizMenu_(F);
@@ -888,6 +901,12 @@ module.exports = function createGame(S, store) {
         if (F.bonusLessons) delete F.bonusLessons[cur.lesson];
       }
       if (typeof cur.pity0 === 'number') F.pity = cur.pity0;
+      if (cur.dexUp) {   // 이번 차시에 도감을 채워 받은 동상도 되돌려요
+        F.dexAward = false;
+        let i = F.storage.items.findIndex(s => s.k === CFG.DEX_AWARD);
+        if (i >= 0) F.storage.items.splice(i, 1);
+        else { i = F.objs.findIndex(o => o.k === CFG.DEX_AWARD); if (i >= 0) F.objs.splice(i, 1); }
+      }
       // 보너스가 줄어 농장이 넘치면 넘친 동물은 보관함으로
       while (F.animals.length > cap_(F)) F.storage.animals.push(F.animals.pop());
       info = { lesson: cur.lesson, removed: removed };

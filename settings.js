@@ -86,8 +86,11 @@ var CFG = {
     balloon:  { name: '열기구',        price: 8000,  w: 28, h: 50 },
     statue:   { name: '황금 동물 동상', price: 15000, w: 36, h: 42 },
     // 상점에서 팔지 않는 특별한 물건 (작물 5종을 모두 유기농으로 키우면 보관함으로 받아요)
-    greenhouse: { name: '친환경 온실', price: 0, w: 44, h: 38, special: true }
+    greenhouse: { name: '친환경 온실', price: 0, w: 44, h: 38, special: true },
+    // 동물 도감 18종(일반·황금·전설)을 모두 모으면 보관함으로 받아요
+    farmer:     { name: '농장 주인 동상', price: 0, w: 30, h: 46, special: true }
   },
+  DEX_AWARD: 'farmer',      // 동물 도감을 다 채우면 받는 특별한 물건
 
   /* ================= 텃밭 (실과 · 친환경 농업) =================
    * 농장의 '하루'는 선생님이 새 차시를 여는 순간 지나가요. (동물 동전, 먹이, 텃밭 모두 같은 기준)

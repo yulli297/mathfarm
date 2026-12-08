@@ -430,7 +430,7 @@ function openDex() {
   hideMenu();
   var o2 = ownedNow(), total = 0, got = 0;
   DEX_GROUPS.forEach(function (g) { CF.ANIMALS[g[1]].forEach(function (t) { total++; if (o2[t]) got++; }); });
-  openModal(head('ti-book', '동물 도감 · ' + got + ' / ' + total) + '<div id="dexBox"></div>');
+  openModal(head('ti-book', '동물 도감 · ' + got + ' / ' + total) + '<div class="card">' + (state.dexAward ? '🏆 동물 ' + total + '종을 모두 모아서 <b>농장 주인 동상</b>을 받았어요!' : '🏆 황금·전설 동물까지 ' + total + '종을 모두 모으면 특별한 <b>농장 주인 동상</b>을 받아요. (' + got + ' / ' + total + ')') + '</div><div id="dexBox"></div>');
   dexHtmlInto($('dexBox'), o2);
 }
 
