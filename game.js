@@ -536,9 +536,9 @@ module.exports = function createGame(S, store) {
     const q = L.q[idx];
     if (idx >= 7) {
       const v = q[choice === 'adv' ? 'adv' : 'basic'];
-      return { no: idx + 1, lv: choice === 'adv' ? '사고력' : '기본', concept: v.concept || q.concept || '', text: v.text, choices: v.choices || null, answer: v.answer, hint: v.hint || '' };
+      return { no: idx + 1, lv: choice === 'adv' ? '사고력' : '기본', concept: v.concept || q.concept || '', text: v.text, choices: v.choices || null, answer: v.answer, hint: v.hint || '', fig: v.fig || '' };
     }
-    return { no: idx + 1, lv: q.lv || (idx < 4 ? '기초' : '기본'), concept: q.concept || '', text: q.text, choices: q.choices || null, answer: q.answer, hint: q.hint || '' };
+    return { no: idx + 1, lv: q.lv || (idx < 4 ? '기초' : '기본'), concept: q.concept || '', text: q.text, choices: q.choices || null, answer: q.answer, hint: q.hint || '', fig: q.fig || '' };
   }
 
   function norm_(s) {
@@ -605,7 +605,7 @@ module.exports = function createGame(S, store) {
     } else {
       const q = qAt_(L, cur.idx, cur.choice);
       v.step = 'q';
-      v.q = { no: q.no, lv: q.lv, text: q.text, choices: q.choices, num: isNumericAnswer_(q.answer) };
+      v.q = { no: q.no, lv: q.lv, text: q.text, fig: q.fig, choices: q.choices, num: isNumericAnswer_(q.answer) };
       v.tries = cur.tries;
       v.maxTry = CFG.MAX_TRY;
       if (cur.tries > 0) v.hint = q.hint;

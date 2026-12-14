@@ -69,7 +69,8 @@ function renderQ() {
   var q = v.q, lvc = q.lv === '기초' ? 'l1' : (q.lv === '기본' ? 'l2' : 'l3');
   var long = String(q.text).length > 30 ? ' long' : '';
   var html = qHead(v) + '<div class="wood qcard"><span class="qlv ' + lvc + '">' + q.no + '번 · ' + esc(q.lv) + '</span>' +
-    '<div class="qtext' + long + '">' + esc(q.text) + '</div>';
+    (q.fig ? '<div class="qrow"><div class="qtext' + long + '">' + esc(q.text) + '</div><div class="qfig" aria-hidden="true">' + q.fig + '</div></div>'
+           : '<div class="qtext' + long + '">' + esc(q.text) + '</div>');
   if (q.choices && q.choices.length) {
     html += '<div class="chs" id="chs">' + q.choices.map(function (c, i) { return '<button class="pbtn w" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<div style="margin-top:12px"><button class="pbtn g lg" id="qsub"><i class="ti ti-send" aria-hidden="true"></i> 제출</button></div>';
