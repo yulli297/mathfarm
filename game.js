@@ -746,12 +746,11 @@ module.exports = function createGame(S, store) {
     if (kind === 'm8') return { kind: 'm', why: '8~10번 기본 문제를 잘 풀었어요!', cands: pick2_(A.m) };
     const own = ownedSet_(F);
     ((F.cur && F.cur.offers) || []).forEach(o => { o.cands.forEach(t => { if (isSpecial_(t)) own[t] = 1; }); });
-    const leg = A.l.filter(t => !own[t]);
     const gold = A.g.filter(t => !own[t]);
     F.pity = (F.pity | 0) + 1;
     const p = legendChance_(levelInfo_(F.lessons).level);
-    if (leg.length && (F.pity >= CFG.PITY || Math.random() < p)) {
-      return { kind: 'l', why: '전설의 동물이 나타났어요!', cands: [pick_(leg), pick_(A.t)] };
+    if (A.l.length && (F.pity >= CFG.PITY || Math.random() < p)) {
+      return { kind: 'l', why: '전설의 동물이 나타났어요!', cands: [pick_(A.l), pick_(A.t)] };
     }
     if (gold.length && Math.random() < CFG.GOLD_P) {
       return { kind: 'g', why: '황금 동물이 나타났어요!', cands: [pick_(gold), pick_(A.t)] };
