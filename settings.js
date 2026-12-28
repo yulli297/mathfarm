@@ -85,6 +85,19 @@ var CFG = {
     fountain: { name: '분수',          price: 6000,  w: 38, h: 30 },
     balloon:  { name: '열기구',        price: 8000,  w: 28, h: 50 },
     statue:   { name: '황금 동물 동상', price: 15000, w: 36, h: 42 },
+    // 새로 추가한 꾸미기 물건
+    stonepath:{ name: '돌길',          price: 50,    w: 16, h: 16 },
+    bush:     { name: '낮은 수풀',     price: 120,   w: 18, h: 12 },
+    sign:     { name: '나무 표지판',   price: 150,   w: 16, h: 22 },
+    hay:      { name: '건초 더미',     price: 200,   w: 22, h: 16 },
+    trough:   { name: '나무 물통',     price: 250,   w: 20, h: 12 },
+    mailbox:  { name: '빨간 우체통',   price: 350,   w: 12, h: 22 },
+    beehive:  { name: '벌통',          price: 700,   w: 16, h: 20 },
+    picnic:   { name: '피크닉 돗자리', price: 900,   w: 26, h: 18 },
+    campfire: { name: '모닥불',        price: 1200,  w: 20, h: 18 },
+    cart:     { name: '농장 마차',     price: 1800,  w: 38, h: 26 },
+    well:     { name: '돌 우물',       price: 2500,  w: 26, h: 30 },
+    pond:     { name: '연꽃 연못',     price: 3500,  w: 42, h: 24 },
     // 상점에서 팔지 않는 특별한 물건 (작물 5종을 모두 유기농으로 키우면 보관함으로 받아요)
     greenhouse: { name: '친환경 온실', price: 0, w: 44, h: 38, special: true },
     // 동물 도감 18종(일반·황금·전설)을 모두 모으면 보관함으로 받아요

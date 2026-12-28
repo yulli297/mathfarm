@@ -367,7 +367,7 @@ $('aRot').addEventListener('click', function () {
 });
 
 /* ---------- 상점 ---------- */
-var SHOP_LIST = ['path', 'fence', 'flower', 'tspring', 'tsummer', 'tfall', 'twinter', 'scare', 'lantern', 'bench', 'arch', 'gazebo', 'windmill', 'fountain', 'balloon', 'statue'];
+var SHOP_LIST = ['path', 'stonepath', 'fence', 'flower', 'bush', 'sign', 'hay', 'trough', 'tspring', 'tsummer', 'tfall', 'twinter', 'mailbox', 'scare', 'lantern', 'beehive', 'bench', 'picnic', 'campfire', 'cart', 'arch', 'well', 'pond', 'gazebo', 'windmill', 'fountain', 'balloon', 'statue'];
 function newPos(k) {
   var it = ITEMS[k], o = own();
   var cxw = Math.max(o.x + it.w / 2, Math.min(o.x + o.w - it.w / 2, cam.x + VW / 2)), cyw = Math.max(o.y + it.h / 2, Math.min(o.y + o.h - it.h / 2, cam.y + VH / 2 + 10));
