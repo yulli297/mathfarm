@@ -744,16 +744,13 @@ module.exports = function createGame(S, store) {
     if (kind === 'b') return { kind: 'b', why: '기초 1~4번을 잘 풀었어요!', cands: pick2_(A.b) };
     if (kind === 'm') return { kind: 'm', why: '기본 5~7번을 잘 풀었어요!', cands: pick2_(A.m) };
     if (kind === 'm8') return { kind: 'm', why: '8~10번 기본 문제를 잘 풀었어요!', cands: pick2_(A.m) };
-    const own = ownedSet_(F);
-    ((F.cur && F.cur.offers) || []).forEach(o => { o.cands.forEach(t => { if (isSpecial_(t)) own[t] = 1; }); });
-    const gold = A.g.filter(t => !own[t]);
     F.pity = (F.pity | 0) + 1;
     const p = legendChance_(levelInfo_(F.lessons).level);
     if (A.l.length && (F.pity >= CFG.PITY || Math.random() < p)) {
       return { kind: 'l', why: '전설의 동물이 나타났어요!', cands: [pick_(A.l), pick_(A.t)] };
     }
-    if (gold.length && Math.random() < CFG.GOLD_P) {
-      return { kind: 'g', why: '황금 동물이 나타났어요!', cands: [pick_(gold), pick_(A.t)] };
+    if (A.g.length && Math.random() < CFG.GOLD_P) {
+      return { kind: 'g', why: '황금 동물이 나타났어요!', cands: [pick_(A.g), pick_(A.t)] };
     }
     return { kind: 't', why: '사고력 문제를 맞혔어요!', cands: pick2_(A.t) };
   }
